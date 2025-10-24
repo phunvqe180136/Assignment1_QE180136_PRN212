@@ -1,6 +1,7 @@
 using FUMiniHotelSystem.DataAccess.Interfaces;
 using FUMiniHotelSystem.DataAccess.Models;
 using FUMiniHotelSystem.DataAccess.Repositories;
+using FUMiniHotelSystem.Business.Models;
 using System.Linq.Expressions;
 
 namespace FUMiniHotelSystem.Business.Services

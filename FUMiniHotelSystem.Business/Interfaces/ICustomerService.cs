@@ -1,4 +1,5 @@
 using FUMiniHotelSystem.DataAccess.Models;
+using FUMiniHotelSystem.Business.Models;
 using System.Linq.Expressions;
 
 namespace FUMiniHotelSystem.Business.Interfaces
@@ -15,5 +16,14 @@ namespace FUMiniHotelSystem.Business.Interfaces
         Task<bool> CustomerExistsAsync(int id);
         Task<List<Customer>> GetActiveCustomersAsync();
         Task<int> GetCustomerCountAsync();
+        
+        // Synchronous methods
+        List<Customer> GetAllCustomers();
+        Customer? GetCustomerById(int id);
+        Customer? GetCustomerByEmail(string email);
+        List<Customer> SearchCustomers(string searchTerm);
+        ServiceResult AddCustomer(Customer customer);
+        ServiceResult UpdateCustomer(Customer customer);
+        ServiceResult DeleteCustomer(int id);
     }
 }

@@ -4,8 +4,11 @@
         Title="FUMiniHotelSystem - Admin Dashboard" 
         Height="700" 
         Width="1200"
+        WindowStartupLocation="CenterScreen"
         Style="{StaticResource ModernWindowStyle}"
-        WindowStartupLocation="CenterScreen">
+        Background="#F8FAFC"
+        MinHeight="800"
+        MinWidth="1200">
     
     <Grid>
         <Grid.RowDefinitions>
@@ -13,239 +16,471 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
-        <!-- Header -->
-        <Border Grid.Row="0" Background="{StaticResource PrimaryColor}" Padding="20,15">
-            <Grid>
+        <!-- Enhanced Modern Header -->
+        <Border Grid.Row="0" 
+                Background="White" 
+                Padding="0">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" Opacity="0.12" BlurRadius="25" ShadowDepth="3"/>
+            </Border.Effect>
+            
+            <Grid Margin="40,25">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="🏨 FUMiniHotelSystem" 
-                               FontSize="24" 
-                               FontWeight="Bold" 
-                               Foreground="White"/>
-                    <TextBlock Text="Admin Dashboard" 
-                               FontSize="14" 
-                               Foreground="White" 
-                               Opacity="0.9"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Border Background="{StaticResource PrimaryColor}" 
+                                CornerRadius="12" 
+                                Width="50" 
+                                Height="50" 
+                                Margin="0,0,20,0">
+                            <TextBlock Text="🏨" 
+                                       FontSize="24" 
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="FUMiniHotelSystem" 
+                                       FontSize="32" 
+                                       FontWeight="Bold" 
+                                       Foreground="#1A202C"/>
+                            <TextBlock Text="Admin Dashboard" 
+                                       FontSize="16" 
+                                       Foreground="#718096" 
+                                       FontWeight="Medium"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <TextBlock Text="Welcome, " 
-                               Foreground="White" 
-                               VerticalAlignment="Center" 
-                               Margin="0,0,5,0"/>
-                    <TextBlock x:Name="WelcomeText" 
-                               Foreground="White" 
-                               FontWeight="SemiBold" 
-                               VerticalAlignment="Center" 
-                               Margin="0,0,20,0"/>
-                    <Button Content="Logout" 
-                            Background="Transparent" 
-                            Foreground="White" 
-                            BorderBrush="White" 
-                            BorderThickness="1"
-                            Padding="15,5"
+                    <Border Background="#F7FAFC" 
+                            CornerRadius="12" 
+                            Padding="16,12" 
+                            Margin="0,0,20,0"
+                            BorderBrush="#E2E8F0"
+                            BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="36" Height="36" Fill="{StaticResource PrimaryColor}" Margin="0,0,12,0"/>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Welcome," 
+                                           Foreground="#718096" 
+                                           FontSize="13" 
+                                           FontWeight="Medium"/>
+                                <TextBlock x:Name="WelcomeText" 
+                                           Foreground="#2D3748" 
+                                           FontWeight="SemiBold" 
+                                           FontSize="15"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    
+                    <Button Content="🚪 Logout" 
+                            Style="{StaticResource DangerButtonStyle}"
+                            Padding="24,12"
+                            FontSize="14"
                             Click="LogoutButton_Click"/>
                 </StackPanel>
             </Grid>
         </Border>
         
-        <!-- Main Content -->
-        <TabControl Grid.Row="1" Margin="20" Background="{StaticResource SurfaceColor}">
+        <!-- Main Content with modern tabs -->
+        <TabControl Grid.Row="1" 
+                    Margin="30,20,30,30" 
+                    Background="Transparent"
+                    BorderThickness="0">
+            
             <!-- Customer Management Tab -->
-            <TabItem Header="Customer Management" x:Name="CustomerTab">
-                <Grid Margin="20">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    
-                    <!-- Search and Actions -->
-                    <Grid Grid.Row="0" Margin="0,0,0,20">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <StackPanel Grid.Column="0" Orientation="Horizontal">
-                            <TextBox x:Name="CustomerSearchBox" 
-                                     Style="{StaticResource ModernTextBoxStyle}"
-                                     Width="300"
-                                     Margin="0,0,10,0"/>
-                            <Button Content="Search" 
-                                    x:Name="CustomerSearchButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Refresh" 
-                                    x:Name="CustomerRefreshButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"/>
+            <TabItem Header="👥 Customer Management" x:Name="CustomerTab">
+                <TabItem.HeaderTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="👥" FontSize="16" Margin="0,0,8,0"/>
+                            <TextBlock Text="Customer Management" FontWeight="SemiBold"/>
                         </StackPanel>
+                    </DataTemplate>
+                </TabItem.HeaderTemplate>
+                
+                <Border Background="White" 
+                        CornerRadius="12" 
+                        Padding="30"
+                        Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
                         
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button Content="Add Customer" 
-                                    x:Name="AddCustomerButton"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Edit Customer" 
-                                    x:Name="EditCustomerButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Delete Customer" 
-                                    x:Name="DeleteCustomerButton"
-                                    Style="{StaticResource DangerButtonStyle}"/>
-                        </StackPanel>
+                        <!-- Search and Actions -->
+                        <Border Grid.Row="0" 
+                                Background="#F7FAFC" 
+                                CornerRadius="8" 
+                                Padding="20" 
+                                Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <Border Background="White" 
+                                            CornerRadius="8" 
+                                            BorderBrush="#E2E8F0" 
+                                            BorderThickness="1" 
+                                            Margin="0,0,15,0">
+                                        <TextBox x:Name="CustomerSearchBox" 
+                                                 Width="300"
+                                                 Background="Transparent"
+                                                 BorderThickness="0"
+                                                 Padding="12,8"
+                                                 FontSize="14"/>
+                                    </Border>
+                                    <Button Content="🔍 Search" 
+                                            x:Name="CustomerSearchButton"
+                                            Margin="0,0,10,0"
+                                            Padding="15,8"
+                                            Background="#667eea"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"/>
+                                    <Button Content="🔄 Refresh" 
+                                            x:Name="CustomerRefreshButton"
+                                            Padding="15,8"
+                                            Background="#48BB78"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button Content="➕ Add Customer" 
+                                            x:Name="AddCustomerButton"
+                                            Margin="0,0,10,0"
+                                            Padding="20,10"
+                                            Background="#667eea"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"/>
+                                    <Button Content="✏️ Edit" 
+                                            x:Name="EditCustomerButton"
+                                            Margin="0,0,10,0"
+                                            Padding="20,10"
+                                            Background="#ED8936"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"/>
+                                    <Button Content="🗑️ Delete" 
+                                            x:Name="DeleteCustomerButton"
+                                            Padding="20,10"
+                                            Background="#E53E3E"
+                                            Foreground="White"
+                                            BorderThickness="0"
+                                            FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Status Message -->
+                        <Border Grid.Row="1" 
+                                Background="#E6FFFA" 
+                                CornerRadius="6" 
+                                Padding="12,8" 
+                                Margin="0,0,0,15">
+                            <TextBlock x:Name="CustomerStatusMessage"
+                                       Foreground="#234E52" 
+                                       FontSize="14"
+                                       FontWeight="Medium"/>
+                        </Border>
+                        
+                        <!-- Customer DataGrid -->
+                        <Border Grid.Row="2" 
+                                Background="White" 
+                                CornerRadius="8" 
+                                BorderBrush="#E2E8F0" 
+                                BorderThickness="1">
+                            <DataGrid x:Name="CustomerDataGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserSortColumns="True"
+                                      SelectedItem="{Binding SelectedCustomer, Mode=TwoWay}"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      GridLinesVisibility="Horizontal"
+                                      HeadersVisibility="Column"
+                                      RowHeaderWidth="0">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#F7FAFC"/>
+                                        <Setter Property="Foreground" Value="#2D3748"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="12,8"/>
+                                        <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding CustomerID}" Width="80"/>
+                                    <DataGridTextColumn Header="Full Name" Binding="{Binding CustomerFullName}" Width="200"/>
+                                    <DataGridTextColumn Header="Email" Binding="{Binding EmailAddress}" Width="250"/>
+                                    <DataGridTextColumn Header="Telephone" Binding="{Binding Telephone}" Width="120"/>
+                                    <DataGridTextColumn Header="Birthday" Binding="{Binding CustomerBirthday}" Width="100"/>
+                                    <DataGridTextColumn Header="Status" Binding="{Binding CustomerStatus}" Width="80"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
                     </Grid>
-                    
-                    <!-- Status Message -->
-                    <TextBlock Grid.Row="1" 
-                               x:Name="CustomerStatusMessage"
-                               Foreground="{StaticResource PrimaryColor}" 
-                               FontSize="12"
-                               Margin="0,0,0,10"/>
-                    
-                    <!-- Customer DataGrid -->
-                    <DataGrid Grid.Row="2" 
-                              x:Name="CustomerDataGrid"
-                              AutoGenerateColumns="False"
-                              CanUserSortColumns="True">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding CustomerID}" Width="60"/>
-                            <DataGridTextColumn Header="Full Name" Binding="{Binding CustomerFullName}" Width="200"/>
-                            <DataGridTextColumn Header="Email" Binding="{Binding EmailAddress}" Width="250"/>
-                            <DataGridTextColumn Header="Telephone" Binding="{Binding Telephone}" Width="120"/>
-                            <DataGridTextColumn Header="Birthday" Binding="{Binding CustomerBirthday}" Width="100"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding CustomerStatus}" Width="80"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
+                </Border>
             </TabItem>
             
-            <!-- Room Management Tab -->
-            <TabItem Header="Room Management" x:Name="RoomTab">
-                <Grid Margin="20">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    
-                    <!-- Search and Actions -->
-                    <Grid Grid.Row="0" Margin="0,0,0,20">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <StackPanel Grid.Column="0" Orientation="Horizontal">
-                            <TextBox x:Name="RoomSearchBox" 
-                                     Style="{StaticResource ModernTextBoxStyle}"
-                                     Width="200"
-                                     Margin="0,0,10,0"/>
-                            <ComboBox x:Name="RoomTypeFilter" 
-                                      DisplayMemberPath="RoomTypeName"
-                                      Style="{StaticResource ModernComboBoxStyle}"
-                                      Width="150"
-                                      Margin="0,0,10,0"/>
-                            <Button Content="Search" 
-                                    x:Name="RoomSearchButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Filter by Type" 
-                                    x:Name="FilterByTypeButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Refresh" 
-                                    x:Name="RoomRefreshButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"/>
+            <!-- Enhanced Room Management Tab -->
+            <TabItem Header="🏨 Room Management" x:Name="RoomTab">
+                <TabItem.HeaderTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="10,8">
+                            <TextBlock Text="🏨" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Room Management" FontWeight="SemiBold" FontSize="14"/>
                         </StackPanel>
+                    </DataTemplate>
+                </TabItem.HeaderTemplate>
+                
+                <Border Background="White" 
+                        CornerRadius="16" 
+                        Padding="40"
+                        Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
                         
-                        <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button Content="Add Room" 
-                                    x:Name="AddRoomButton"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Edit Room" 
-                                    x:Name="EditRoomButton"
-                                    Style="{StaticResource SecondaryButtonStyle}"
-                                    Margin="0,0,10,0"/>
-                            <Button Content="Delete Room" 
-                                    x:Name="DeleteRoomButton"
-                                    Style="{StaticResource DangerButtonStyle}"/>
-                        </StackPanel>
+                        <!-- Enhanced Search and Actions -->
+                        <Border Grid.Row="0" 
+                                Background="#F7FAFC" 
+                                CornerRadius="12" 
+                                Padding="25" 
+                                Margin="0,0,0,25"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                    <Border Background="White" 
+                                            CornerRadius="10" 
+                                            BorderBrush="#E2E8F0" 
+                                            BorderThickness="1" 
+                                            Margin="0,0,15,0">
+                                        <TextBox x:Name="RoomSearchBox" 
+                                                 Width="250"
+                                                 Background="Transparent"
+                                                 BorderThickness="0"
+                                                 Padding="16,12"
+                                                 FontSize="14"
+                                                 Style="{StaticResource ModernTextBoxStyle}"/>
+                                    </Border>
+                                    <ComboBox x:Name="RoomTypeFilter" 
+                                              DisplayMemberPath="RoomTypeName"
+                                              Width="180"
+                                              Margin="0,0,15,0"
+                                              Style="{StaticResource ModernComboBoxStyle}"/>
+                                    <Button Content="🔍 Search" 
+                                            x:Name="RoomSearchButton"
+                                            Margin="0,0,10,0"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Padding="20,12"/>
+                                    <Button Content="🔧 Filter by Type" 
+                                            x:Name="FilterByTypeButton"
+                                            Margin="0,0,10,0"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="20,12"/>
+                                    <Button Content="🔄 Refresh" 
+                                            x:Name="RoomRefreshButton"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="20,12"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                    <Button Content="➕ Add Room" 
+                                            x:Name="AddRoomButton"
+                                            Margin="0,0,15,0"
+                                            Style="{StaticResource PrimaryButtonStyle}"
+                                            Padding="24,12"/>
+                                    <Button Content="✏️ Edit Room" 
+                                            x:Name="EditRoomButton"
+                                            Margin="0,0,15,0"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Padding="24,12"/>
+                                    <Button Content="🗑️ Delete Room" 
+                                            x:Name="DeleteRoomButton"
+                                            Style="{StaticResource DangerButtonStyle}"
+                                            Padding="24,12"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Enhanced Status Message -->
+                        <Border Grid.Row="1" 
+                                Background="#E6FFFA" 
+                                CornerRadius="8" 
+                                Padding="16,12" 
+                                Margin="0,0,0,20"
+                                BorderBrush="#38B2AC"
+                                BorderThickness="1">
+                            <TextBlock x:Name="RoomStatusMessage"
+                                       Foreground="#234E52" 
+                                       FontSize="14"
+                                       FontWeight="Medium"/>
+                        </Border>
+                        
+                        <!-- Enhanced Room DataGrid -->
+                        <Border Grid.Row="2" 
+                                Background="White" 
+                                CornerRadius="12" 
+                                BorderBrush="#E2E8F0" 
+                                BorderThickness="1"
+                                Effect="{StaticResource CardShadow}">
+                            <DataGrid x:Name="RoomDataGrid"
+                                      AutoGenerateColumns="False"
+                                      CanUserSortColumns="True"
+                                      SelectedItem="{Binding SelectedRoom, Mode=TwoWay}"
+                                      Style="{StaticResource ModernDataGridStyle}">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#F7FAFC"/>
+                                        <Setter Property="Foreground" Value="#2D3748"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="Padding" Value="16,12"/>
+                                        <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                        <Setter Property="FontSize" Value="13"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding RoomID}" Width="80"/>
+                                    <DataGridTextColumn Header="Room Number" Binding="{Binding RoomNumber}" Width="120"/>
+                                    <DataGridTextColumn Header="Description" Binding="{Binding RoomDescription}" Width="250"/>
+                                    <DataGridTextColumn Header="Max Capacity" Binding="{Binding RoomMaxCapacity}" Width="120"/>
+                                    <DataGridTextColumn Header="Price/Day" Binding="{Binding RoomPricePerDate}" Width="120"/>
+                                    <DataGridTextColumn Header="Room Type" Binding="{Binding RoomTypeID}" Width="140"/>
+                                    <DataGridTextColumn Header="Status" Binding="{Binding RoomStatus}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
                     </Grid>
-                    
-                    <!-- Status Message -->
-                    <TextBlock Grid.Row="1" 
-                               x:Name="RoomStatusMessage"
-                               Foreground="{StaticResource PrimaryColor}" 
-                               FontSize="12"
-                               Margin="0,0,0,10"/>
-                    
-                    <!-- Room DataGrid -->
-                    <DataGrid Grid.Row="2" 
-                              x:Name="RoomDataGrid"
-                              AutoGenerateColumns="False"
-                              CanUserSortColumns="True">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding RoomID}" Width="60"/>
-                            <DataGridTextColumn Header="Room Number" Binding="{Binding RoomNumber}" Width="100"/>
-                            <DataGridTextColumn Header="Description" Binding="{Binding RoomDescription}" Width="200"/>
-                            <DataGridTextColumn Header="Max Capacity" Binding="{Binding RoomMaxCapacity}" Width="100"/>
-                            <DataGridTextColumn Header="Price/Day" Binding="{Binding RoomPricePerDate}" Width="100"/>
-                            <DataGridTextColumn Header="Room Type" Binding="{Binding RoomTypeID}" Width="120"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding RoomStatus}" Width="80"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </Grid>
+                </Border>
             </TabItem>
             
-            <!-- Reports Tab -->
-            <TabItem Header="Reports">
-                <Grid Margin="20">
-                    <StackPanel>
-                        <TextBlock Text="Reports and Statistics" 
-                                   FontSize="18" 
-                                   FontWeight="Bold" 
-                                   Foreground="{StaticResource PrimaryColor}"
-                                   Margin="0,0,0,20"/>
+            <!-- Enhanced Reports Tab -->
+            <TabItem Header="📊 Reports">
+                <TabItem.HeaderTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="10,8">
+                            <TextBlock Text="📊" FontSize="18" Margin="0,0,10,0"/>
+                            <TextBlock Text="Reports" FontWeight="SemiBold" FontSize="14"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </TabItem.HeaderTemplate>
+                
+                <Border Background="White" 
+                        CornerRadius="16" 
+                        Padding="40"
+                        Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
                         
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
-                            
-                            <StackPanel Grid.Column="0" Margin="0,0,20,0">
-                                <Label Content="Start Date" Style="{StaticResource ModernLabelStyle}"/>
-                                <DatePicker x:Name="StartDatePicker" Margin="0,0,0,20"/>
+                        <!-- Enhanced Quick Actions Panel -->
+                        <Border Grid.Column="0" 
+                                Background="#F7FAFC" 
+                                CornerRadius="12" 
+                                Padding="30" 
+                                Margin="0,0,20,0"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="📈 Quick Actions" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2D3748"
+                                           Margin="0,0,0,20"/>
                                 
-                                <Label Content="End Date" Style="{StaticResource ModernLabelStyle}"/>
-                                <DatePicker x:Name="EndDatePicker" Margin="0,0,0,20"/>
-                                
-                                <Button Content="Generate Report" 
-                                        Click="GenerateReport_Click"
+                                <Button Content="📊 Dashboard Overview" 
+                                        Click="OpenDashboard_Click"
                                         Style="{StaticResource PrimaryButtonStyle}"
-                                        Width="150"/>
-                            </StackPanel>
-                            
-                            <StackPanel Grid.Column="1">
-                                <TextBlock Text="Report Results" 
+                                        Padding="20,12"
+                                        Margin="0,0,0,20"/>
+                                
+                                <TextBlock Text="📅 Quick Report Filters" 
                                            FontSize="16" 
                                            FontWeight="SemiBold" 
-                                           Margin="0,0,0,10"/>
-                                <DataGrid x:Name="ReportDataGrid" 
-                                          Style="{StaticResource ModernDataGridStyle}"
-                                          AutoGenerateColumns="True"/>
+                                           Foreground="#2D3748"
+                                           Margin="0,0,0,15"/>
+                                
+                                <Label Content="Start Date" Style="{StaticResource ModernLabelStyle}"/>
+                                <DatePicker x:Name="StartDatePicker" 
+                                            Margin="0,0,0,15"/>
+                                
+                                <Label Content="End Date" Style="{StaticResource ModernLabelStyle}"/>
+                                <DatePicker x:Name="EndDatePicker" 
+                                            Margin="0,0,0,20"/>
+                                
+                                <Button Content="📋 Generate Quick Report" 
+                                        Click="GenerateReport_Click"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Padding="20,12"/>
                             </StackPanel>
-                        </Grid>
-                    </StackPanel>
-                </Grid>
+                        </Border>
+                        
+                        <!-- Enhanced Report Results Panel -->
+                        <Border Grid.Column="1" 
+                                Background="#F7FAFC" 
+                                CornerRadius="12" 
+                                Padding="30"
+                                BorderBrush="#E2E8F0"
+                                BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="📋 Quick Report Results" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2D3748"
+                                           Margin="0,0,0,20"/>
+                                
+                                <Border Background="White" 
+                                        CornerRadius="12" 
+                                        BorderBrush="#E2E8F0" 
+                                        BorderThickness="1"
+                                        Effect="{StaticResource CardShadow}">
+                                    <DataGrid x:Name="ReportDataGrid" 
+                                              AutoGenerateColumns="True"
+                                              Height="400"
+                                              Style="{StaticResource ModernDataGridStyle}">
+                                        <DataGrid.ColumnHeaderStyle>
+                                            <Style TargetType="DataGridColumnHeader">
+                                                <Setter Property="Background" Value="#F7FAFC"/>
+                                                <Setter Property="Foreground" Value="#2D3748"/>
+                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                <Setter Property="Padding" Value="16,12"/>
+                                                <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                                <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                                <Setter Property="FontSize" Value="13"/>
+                                            </Style>
+                                        </DataGrid.ColumnHeaderStyle>
+                                    </DataGrid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
             </TabItem>
         </TabControl>
     </Grid>

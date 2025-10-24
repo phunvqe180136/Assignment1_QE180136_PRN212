@@ -4,7 +4,6 @@
         Title="Create Booking" 
         Height="500" 
         Width="450"
-        Style="{StaticResource ModernWindowStyle}"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
     
@@ -19,39 +18,35 @@
             <TextBlock Text="Create New Booking" 
                        FontSize="18" 
                        FontWeight="Bold" 
-                       Foreground="{StaticResource PrimaryColor}"
+                       Foreground="#2E86AB"
                        Margin="0,0,0,20"/>
             
             <!-- Room Selection -->
-            <Label Content="Select Room *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Select Room *" Margin="0,0,0,5"/>
             <ComboBox x:Name="RoomComboBox" 
-                      Style="{StaticResource ModernComboBoxStyle}"
                       DisplayMemberPath="RoomNumber"
                       Margin="0,0,0,15"/>
             
             <!-- Check In Date -->
-            <Label Content="Check In Date *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Check In Date *" Margin="0,0,0,5"/>
             <DatePicker x:Name="CheckInDatePicker" 
-                        Style="{StaticResource ModernComboBoxStyle}"
                         Margin="0,0,0,15"/>
             
             <!-- Check Out Date -->
-            <Label Content="Check Out Date *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Check Out Date *" Margin="0,0,0,5"/>
             <DatePicker x:Name="CheckOutDatePicker" 
-                        Style="{StaticResource ModernComboBoxStyle}"
                         Margin="0,0,0,15"/>
             
             <!-- Total Amount -->
-            <Label Content="Total Amount *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Total Amount *" Margin="0,0,0,5"/>
             <TextBox x:Name="TotalAmountTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
                      IsReadOnly="True"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Booking Status -->
-            <Label Content="Booking Status" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Booking Status" Margin="0,0,0,5"/>
             <ComboBox x:Name="StatusComboBox" 
-                      Style="{StaticResource ModernComboBoxStyle}"
                       Margin="0,0,0,20">
                 <ComboBoxItem Content="Pending" IsSelected="True"/>
                 <ComboBoxItem Content="Confirmed"/>
@@ -60,7 +55,7 @@
             
             <!-- Error Message -->
             <TextBlock x:Name="ErrorMessageText" 
-                       Foreground="{StaticResource ErrorColor}" 
+                       Foreground="Red" 
                        FontSize="12"
                        TextWrapping="Wrap"
                        Margin="0,0,0,10"
@@ -71,11 +66,14 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Cancel" 
                     Click="CancelButton_Click"
-                    Style="{StaticResource SecondaryButtonStyle}"
-                    Margin="0,0,10,0"/>
+                    Margin="0,0,10,0"
+                    Padding="15,5"
+                    Background="LightGray"/>
             <Button Content="Create Booking" 
                     Click="SaveButton_Click"
-                    Style="{StaticResource PrimaryButtonStyle}"/>
+                    Padding="15,5"
+                    Background="#2E86AB"
+                    Foreground="White"/>
         </StackPanel>
     </Grid>
 </Window>

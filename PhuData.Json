@@ -1,0 +1,240 @@
+{
+  "customers": [
+    {
+      "customerID": 1,
+      "customerFullName": "System Administrator",
+      "telephone": "0123456789",
+      "emailAddress": "admin@FUMiniHotelSystem.com",
+      "customerBirthday": "1990-01-01T00:00:00",
+      "customerStatus": 1,
+      "password": "@@abc123@@",
+      "isAdmin": true
+    },
+    {
+      "customerID": 2,
+      "customerFullName": "John Doe",
+      "telephone": "0987654321",
+      "emailAddress": "john.doe@email.com",
+      "customerBirthday": "1985-05-15T00:00:00",
+      "customerStatus": 1,
+      "password": "password123",
+      "isAdmin": false
+    },
+    {
+      "customerID": 3,
+      "customerFullName": "Jane Smith",
+      "telephone": "0123456789",
+      "emailAddress": "jane.smith@email.com",
+      "customerBirthday": "1992-08-22T00:00:00",
+      "customerStatus": 1,
+      "password": "password123",
+      "isAdmin": false
+    },
+    {
+      "customerID": 4,
+      "customerFullName": "Nguyen Van Phu",
+      "telephone": "0901234567",
+      "emailAddress": "phu.nguyen@email.com",
+      "customerBirthday": "1995-03-10T00:00:00",
+      "customerStatus": 1,
+      "password": "phu123456",
+      "isAdmin": false
+    },
+    {
+      "customerID": 5,
+      "customerFullName": "Tran Thi Mai",
+      "telephone": "0912345678",
+      "emailAddress": "mai.tran@email.com",
+      "customerBirthday": "1998-07-25T00:00:00",
+      "customerStatus": 1,
+      "password": "mai123456",
+      "isAdmin": false
+    },
+    {
+      "customerID": 6,
+      "customerFullName": "Tom",
+      "telephone": "0876543920",
+      "emailAddress": "TomOutfit@email.com",
+      "customerBirthday": "2001-01-01T00:00:00",
+      "customerStatus": 2,
+      "password": "a",
+      "isAdmin": false
+    }
+  ],
+  "roomTypes": [
+    {
+      "roomTypeID": 1,
+      "roomTypeName": "Single Room",
+      "typeDescription": "A room with one single bed",
+      "typeNote": "Perfect for solo travelers"
+    },
+    {
+      "roomTypeID": 2,
+      "roomTypeName": "Twin Room",
+      "typeDescription": "A room with two single beds",
+      "typeNote": "Ideal for friends or business travelers"
+    },
+    {
+      "roomTypeID": 3,
+      "roomTypeName": "Studio Room",
+      "typeDescription": "A room with a small kitchenette",
+      "typeNote": "Great for extended stays"
+    },
+    {
+      "roomTypeID": 4,
+      "roomTypeName": "Deluxe Room",
+      "typeDescription": "A spacious room with premium amenities",
+      "typeNote": "Enhanced comfort and luxury"
+    },
+    {
+      "roomTypeID": 5,
+      "roomTypeName": "Suite",
+      "typeDescription": "A large room with separate living area",
+      "typeNote": "Premium accommodation"
+    },
+    {
+      "roomTypeID": 6,
+      "roomTypeName": "President Suite",
+      "typeDescription": "The most luxurious room in the hotel",
+      "typeNote": "Ultimate luxury experience"
+    },
+    {
+      "roomTypeID": 7,
+      "roomTypeName": "Connecting Room",
+      "typeDescription": "Two rooms connected by a door",
+      "typeNote": "Perfect for families"
+    }
+  ],
+  "rooms": [
+    {
+      "roomID": 1,
+      "roomNumber": "101",
+      "roomDescription": "Single room with city view",
+      "roomMaxCapacity": 1,
+      "roomStatus": 1,
+      "roomPricePerDate": 50.00,
+      "roomTypeID": 1,
+      "roomType": null
+    },
+    {
+      "roomID": 2,
+      "roomNumber": "102",
+      "roomDescription": "Single room with garden view",
+      "roomMaxCapacity": 1,
+      "roomStatus": 1,
+      "roomPricePerDate": 55.00,
+      "roomTypeID": 1,
+      "roomType": null
+    },
+    {
+      "roomID": 3,
+      "roomNumber": "201",
+      "roomDescription": "Twin room with city view",
+      "roomMaxCapacity": 2,
+      "roomStatus": 1,
+      "roomPricePerDate": 80.00,
+      "roomTypeID": 2,
+      "roomType": null
+    },
+    {
+      "roomID": 4,
+      "roomNumber": "202",
+      "roomDescription": "Twin room with garden view",
+      "roomMaxCapacity": 2,
+      "roomStatus": 1,
+      "roomPricePerDate": 85.00,
+      "roomTypeID": 2,
+      "roomType": null
+    },
+    {
+      "roomID": 5,
+      "roomNumber": "301",
+      "roomDescription": "Studio room with kitchenette",
+      "roomMaxCapacity": 2,
+      "roomStatus": 1,
+      "roomPricePerDate": 120.00,
+      "roomTypeID": 3,
+      "roomType": null
+    },
+    {
+      "roomID": 6,
+      "roomNumber": "401",
+      "roomDescription": "Deluxe room with premium amenities",
+      "roomMaxCapacity": 2,
+      "roomStatus": 1,
+      "roomPricePerDate": 150.00,
+      "roomTypeID": 4,
+      "roomType": null
+    },
+    {
+      "roomID": 7,
+      "roomNumber": "501",
+      "roomDescription": "Suite with separate living area",
+      "roomMaxCapacity": 4,
+      "roomStatus": 1,
+      "roomPricePerDate": 250.00,
+      "roomTypeID": 5,
+      "roomType": null
+    },
+    {
+      "roomID": 8,
+      "roomNumber": "601",
+      "roomDescription": "President Suite - Ultimate luxury",
+      "roomMaxCapacity": 6,
+      "roomStatus": 1,
+      "roomPricePerDate": 500.00,
+      "roomTypeID": 6,
+      "roomType": null
+    }
+  ],
+  "bookings": [
+    {
+      "bookingID": 1,
+      "customerID": 2,
+      "roomID": 1,
+      "checkInDate": "2024-01-15T00:00:00",
+      "checkOutDate": "2024-01-18T00:00:00",
+      "totalAmount": 150.00,
+      "bookingStatus": "Completed",
+      "bookingDate": "2024-01-10T00:00:00",
+      "customer": null,
+      "room": null
+    },
+    {
+      "bookingID": 2,
+      "customerID": 3,
+      "roomID": 3,
+      "checkInDate": "2024-02-01T00:00:00",
+      "checkOutDate": "2024-02-04T00:00:00",
+      "totalAmount": 240.00,
+      "bookingStatus": "Confirmed",
+      "bookingDate": "2024-01-25T00:00:00",
+      "customer": null,
+      "room": null
+    },
+    {
+      "bookingID": 3,
+      "customerID": 4,
+      "roomID": 5,
+      "checkInDate": "2024-02-10T00:00:00",
+      "checkOutDate": "2024-02-15T00:00:00",
+      "totalAmount": 600.00,
+      "bookingStatus": "Confirmed",
+      "bookingDate": "2024-02-01T00:00:00",
+      "customer": null,
+      "room": null
+    },
+    {
+      "bookingID": 4,
+      "customerID": 5,
+      "roomID": 6,
+      "checkInDate": "2024-02-20T00:00:00",
+      "checkOutDate": "2024-02-22T00:00:00",
+      "totalAmount": 300.00,
+      "bookingStatus": "Pending",
+      "bookingDate": "2024-02-15T00:00:00",
+      "customer": null,
+      "room": null
+    }
+  ]
+}

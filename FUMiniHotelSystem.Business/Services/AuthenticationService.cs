@@ -97,7 +97,7 @@ namespace FUMiniHotelSystem.Business.Services
                 return new AuthenticationResult
                 {
                     IsSuccess = false,
-                    Message = "Email and password are required."
+                    Message = "Vui lòng nhập đầy đủ email và mật khẩu."
                 };
             }
 
@@ -107,7 +107,7 @@ namespace FUMiniHotelSystem.Business.Services
                 return new AuthenticationResult
                 {
                     IsSuccess = false,
-                    Message = "Invalid email or password."
+                    Message = "Email không tồn tại trong hệ thống."
                 };
             }
 
@@ -116,14 +116,14 @@ namespace FUMiniHotelSystem.Business.Services
                 return new AuthenticationResult
                 {
                     IsSuccess = false,
-                    Message = "Invalid email or password."
+                    Message = "Mật khẩu không đúng."
                 };
             }
 
             return new AuthenticationResult
             {
                 IsSuccess = true,
-                Message = "Authentication successful.",
+                Message = "Đăng nhập thành công.",
                 Customer = customer
             };
         }

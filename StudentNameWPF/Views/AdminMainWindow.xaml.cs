@@ -57,6 +57,7 @@ namespace StudentNameWPF.Views
         {
             try
             {
+                CustomerDataGrid.DataContext = _customerViewModel;
                 CustomerDataGrid.ItemsSource = _customerViewModel.Customers;
                 CustomerStatusMessage.Text = $"Loaded {_customerViewModel.Customers.Count} customers";
             }
@@ -70,6 +71,7 @@ namespace StudentNameWPF.Views
         {
             try
             {
+                RoomDataGrid.DataContext = _roomViewModel;
                 RoomDataGrid.ItemsSource = _roomViewModel.Rooms;
                 RoomTypeFilter.ItemsSource = _roomViewModel.RoomTypes;
                 RoomStatusMessage.Text = $"Loaded {_roomViewModel.Rooms.Count} rooms";
@@ -110,29 +112,67 @@ namespace StudentNameWPF.Views
         {
             try
             {
-                var startDate = StartDatePicker.SelectedDate ?? DateTime.Today.AddDays(-30);
-                var endDate = EndDatePicker.SelectedDate ?? DateTime.Today;
+                // Kiểm tra xem có chọn ngày không
+                if (StartDatePicker.SelectedDate == null || EndDatePicker.SelectedDate == null)
+                {
+                    ReportDataGrid.ItemsSource = null;
+                    MessageBox.Show("Vui lòng chọn ngày bắt đầu và ngày kết thúc!", "Thông báo", 
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var startDate = StartDatePicker.SelectedDate.Value;
+                var endDate = EndDatePicker.SelectedDate.Value;
+                
+                // Kiểm tra ngày hợp lệ
+                if (startDate > endDate)
+                {
+                    MessageBox.Show("Ngày bắt đầu không được lớn hơn ngày kết thúc!", "Lỗi", 
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
                 
                 var bookings = _bookingService.GetBookingsByDateRange(startDate, endDate);
                 
-                ReportDataGrid.ItemsSource = bookings.Select(b => new
+                // Hiển thị booking nếu có
+                if (bookings.Any())
                 {
-                    BookingID = b.BookingID,
-                    CustomerName = b.Customer?.CustomerFullName ?? "Unknown",
-                    RoomNumber = b.Room?.RoomNumber ?? "Unknown",
-                    CheckInDate = b.CheckInDate.ToString("yyyy-MM-dd"),
-                    CheckOutDate = b.CheckOutDate.ToString("yyyy-MM-dd"),
-                    TotalAmount = b.TotalAmount.ToString("C"),
-                    Status = b.BookingStatus,
-                    BookingDate = b.BookingDate.ToString("yyyy-MM-dd")
-                }).ToList();
-                
-                MessageBox.Show($"Report generated for {bookings.Count} bookings from {startDate:yyyy-MM-dd} to {endDate:yyyy-MM-dd}", 
-                    "Report Generated", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ReportDataGrid.ItemsSource = bookings.Select(b => new
+                    {
+                        BookingID = b.BookingID,
+                        CustomerName = b.Customer?.CustomerFullName ?? "Unknown",
+                        RoomNumber = b.Room?.RoomNumber ?? "Unknown",
+                        CheckInDate = b.CheckInDate.ToString("yyyy-MM-dd"),
+                        CheckOutDate = b.CheckOutDate.ToString("yyyy-MM-dd"),
+                        TotalAmount = b.TotalAmount.ToString("C"),
+                        Status = b.BookingStatus,
+                        BookingDate = b.BookingDate.ToString("yyyy-MM-dd")
+                    }).ToList();
+                }
+                else
+                {
+                    ReportDataGrid.ItemsSource = null;
+                    MessageBox.Show($"Không tìm thấy booking nào từ {startDate:yyyy-MM-dd} đến {endDate:yyyy-MM-dd}", 
+                        "Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error generating report: {ex.Message}", "Error", 
+                MessageBox.Show($"Lỗi khi tạo báo cáo: {ex.Message}", "Lỗi", 
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        private void OpenDashboard_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var dashboardWindow = new DashboardWindow();
+                dashboardWindow.ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error opening dashboard: {ex.Message}", "Error", 
                     MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }

@@ -5,13 +5,27 @@ namespace FUMiniHotelSystem.DataAccess.Services
 {
     public class JsonDataService
     {
-        private readonly string _dataDirectory;
+        private readonly string _dataFilePath;
         private readonly JsonSerializerOptions _jsonOptions;
 
         public JsonDataService()
         {
-            _dataDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
-            Directory.CreateDirectory(_dataDirectory);
+            // Tìm file PhuData.Json trong thư mục gốc của solution
+            var currentDir = Directory.GetCurrentDirectory();
+            var solutionDir = currentDir;
+            
+            // Tìm thư mục chứa file .sln
+            while (solutionDir != null && !Directory.GetFiles(solutionDir, "*.sln").Any())
+            {
+                solutionDir = Path.GetDirectoryName(solutionDir);
+            }
+            
+            if (solutionDir == null)
+            {
+                solutionDir = currentDir; // Fallback to current directory
+            }
+            
+            _dataFilePath = Path.Combine(solutionDir, "PhuData.Json");
             
             _jsonOptions = new JsonSerializerOptions
             {
@@ -22,16 +36,16 @@ namespace FUMiniHotelSystem.DataAccess.Services
 
         public List<Customer> LoadCustomers()
         {
-            var filePath = Path.Combine(_dataDirectory, "customers.json");
-            if (!File.Exists(filePath))
+            if (!File.Exists(_dataFilePath))
             {
                 return GetDefaultCustomers();
             }
 
             try
             {
-                var json = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<List<Customer>>(json, _jsonOptions) ?? new List<Customer>();
+                var json = File.ReadAllText(_dataFilePath);
+                var data = JsonSerializer.Deserialize<PhuData>(json, _jsonOptions);
+                return data?.Customers ?? GetDefaultCustomers();
             }
             catch
             {
@@ -41,23 +55,23 @@ namespace FUMiniHotelSystem.DataAccess.Services
 
         public void SaveCustomers(List<Customer> customers)
         {
-            var filePath = Path.Combine(_dataDirectory, "customers.json");
-            var json = JsonSerializer.Serialize(customers, _jsonOptions);
-            File.WriteAllText(filePath, json);
+            var data = LoadAllData();
+            data.Customers = customers;
+            SaveAllData(data);
         }
 
         public List<RoomType> LoadRoomTypes()
         {
-            var filePath = Path.Combine(_dataDirectory, "roomtypes.json");
-            if (!File.Exists(filePath))
+            if (!File.Exists(_dataFilePath))
             {
                 return GetDefaultRoomTypes();
             }
 
             try
             {
-                var json = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<List<RoomType>>(json, _jsonOptions) ?? new List<RoomType>();
+                var json = File.ReadAllText(_dataFilePath);
+                var data = JsonSerializer.Deserialize<PhuData>(json, _jsonOptions);
+                return data?.RoomTypes ?? GetDefaultRoomTypes();
             }
             catch
             {
@@ -67,23 +81,23 @@ namespace FUMiniHotelSystem.DataAccess.Services
 
         public void SaveRoomTypes(List<RoomType> roomTypes)
         {
-            var filePath = Path.Combine(_dataDirectory, "roomtypes.json");
-            var json = JsonSerializer.Serialize(roomTypes, _jsonOptions);
-            File.WriteAllText(filePath, json);
+            var data = LoadAllData();
+            data.RoomTypes = roomTypes;
+            SaveAllData(data);
         }
 
         public List<Room> LoadRooms()
         {
-            var filePath = Path.Combine(_dataDirectory, "rooms.json");
-            if (!File.Exists(filePath))
+            if (!File.Exists(_dataFilePath))
             {
                 return GetDefaultRooms();
             }
 
             try
             {
-                var json = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<List<Room>>(json, _jsonOptions) ?? new List<Room>();
+                var json = File.ReadAllText(_dataFilePath);
+                var data = JsonSerializer.Deserialize<PhuData>(json, _jsonOptions);
+                return data?.Rooms ?? GetDefaultRooms();
             }
             catch
             {
@@ -93,23 +107,23 @@ namespace FUMiniHotelSystem.DataAccess.Services
 
         public void SaveRooms(List<Room> rooms)
         {
-            var filePath = Path.Combine(_dataDirectory, "rooms.json");
-            var json = JsonSerializer.Serialize(rooms, _jsonOptions);
-            File.WriteAllText(filePath, json);
+            var data = LoadAllData();
+            data.Rooms = rooms;
+            SaveAllData(data);
         }
 
         public List<Booking> LoadBookings()
         {
-            var filePath = Path.Combine(_dataDirectory, "bookings.json");
-            if (!File.Exists(filePath))
+            if (!File.Exists(_dataFilePath))
             {
                 return GetDefaultBookings();
             }
 
             try
             {
-                var json = File.ReadAllText(filePath);
-                return JsonSerializer.Deserialize<List<Booking>>(json, _jsonOptions) ?? new List<Booking>();
+                var json = File.ReadAllText(_dataFilePath);
+                var data = JsonSerializer.Deserialize<PhuData>(json, _jsonOptions);
+                return data?.Bookings ?? GetDefaultBookings();
             }
             catch
             {
@@ -119,9 +133,45 @@ namespace FUMiniHotelSystem.DataAccess.Services
 
         public void SaveBookings(List<Booking> bookings)
         {
-            var filePath = Path.Combine(_dataDirectory, "bookings.json");
-            var json = JsonSerializer.Serialize(bookings, _jsonOptions);
-            File.WriteAllText(filePath, json);
+            var data = LoadAllData();
+            data.Bookings = bookings;
+            SaveAllData(data);
+        }
+
+        private PhuData LoadAllData()
+        {
+            if (!File.Exists(_dataFilePath))
+            {
+                return new PhuData
+                {
+                    Customers = GetDefaultCustomers(),
+                    RoomTypes = GetDefaultRoomTypes(),
+                    Rooms = GetDefaultRooms(),
+                    Bookings = GetDefaultBookings()
+                };
+            }
+
+            try
+            {
+                var json = File.ReadAllText(_dataFilePath);
+                return JsonSerializer.Deserialize<PhuData>(json, _jsonOptions) ?? new PhuData();
+            }
+            catch
+            {
+                return new PhuData
+                {
+                    Customers = GetDefaultCustomers(),
+                    RoomTypes = GetDefaultRoomTypes(),
+                    Rooms = GetDefaultRooms(),
+                    Bookings = GetDefaultBookings()
+                };
+            }
+        }
+
+        private void SaveAllData(PhuData data)
+        {
+            var json = JsonSerializer.Serialize(data, _jsonOptions);
+            File.WriteAllText(_dataFilePath, json);
         }
 
         private List<Customer> GetDefaultCustomers()
