@@ -2,6 +2,7 @@ using FUMiniHotelSystem.DataAccess.Interfaces;
 using FUMiniHotelSystem.DataAccess.Models;
 using FUMiniHotelSystem.DataAccess.Repositories;
 using FUMiniHotelSystem.Business.Interfaces;
+using FUMiniHotelSystem.Business.Models;
 using System.Linq.Expressions;
 
 namespace FUMiniHotelSystem.Business.Services
@@ -328,9 +329,4 @@ namespace FUMiniHotelSystem.Business.Services
         }
     }
 
-    public class ServiceResult
-    {
-        public bool IsSuccess { get; set; }
-        public string Message { get; set; } = string.Empty;
-    }
 }

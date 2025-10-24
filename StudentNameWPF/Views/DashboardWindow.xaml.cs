@@ -2,6 +2,7 @@ using System.Windows;
 using FUMiniHotelSystem.Business.Services;
 using FUMiniHotelSystem.DataAccess.Models;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace StudentNameWPF.Views
 {
@@ -35,36 +36,61 @@ namespace StudentNameWPF.Views
                 // Update statistics cards
                 TotalCustomersText.Text = customers.Count.ToString();
                 TotalRoomsText.Text = rooms.Count.ToString();
-                ActiveBookingsText.Text = bookings.Count(b => b.BookingStatus == "Confirmed" || b.BookingStatus == "Active").ToString();
                 
-                // Calculate monthly revenue
+                // Calculate active bookings (Confirmed, Active, or Checked-in)
+                var activeBookings = bookings.Count(b => 
+                    b.BookingStatus == "Confirmed" || 
+                    b.BookingStatus == "Active" || 
+                    b.BookingStatus == "Checked-in");
+                ActiveBookingsText.Text = activeBookings.ToString();
+                
+                // Calculate monthly revenue (current month)
                 var currentMonth = DateTime.Now.Month;
                 var currentYear = DateTime.Now.Year;
                 var monthlyRevenue = bookings
-                    .Where(b => b.BookingDate.Month == currentMonth && b.BookingDate.Year == currentYear)
+                    .Where(b => b.BookingDate.Month == currentMonth && 
+                               b.BookingDate.Year == currentYear &&
+                               (b.BookingStatus == "Confirmed" || b.BookingStatus == "Completed" || b.BookingStatus == "Checked-in"))
                     .Sum(b => b.TotalAmount);
                 MonthlyRevenueText.Text = monthlyRevenue.ToString("C");
                 
-                // Calculate occupancy rate
+                // Calculate occupancy rate (rooms currently occupied)
                 var totalRooms = rooms.Count;
                 var occupiedRooms = bookings.Count(b => 
-                    b.BookingStatus == "Confirmed" && 
+                    (b.BookingStatus == "Confirmed" || b.BookingStatus == "Checked-in") && 
                     b.CheckInDate <= DateTime.Now && 
                     b.CheckOutDate >= DateTime.Now);
                 var occupancyRate = totalRooms > 0 ? (double)occupiedRooms / totalRooms * 100 : 0;
                 OccupancyRateText.Text = $"{occupancyRate:F1}%";
                 
-                // Calculate booking trend (simplified)
+                // Calculate booking trend (compare current month vs last month)
+                var lastMonth = currentMonth == 1 ? 12 : currentMonth - 1;
+                var lastMonthYear = currentMonth == 1 ? currentYear - 1 : currentYear;
+                
                 var lastMonthBookings = bookings.Count(b => 
-                    b.BookingDate.Month == currentMonth - 1 && b.BookingDate.Year == currentYear);
+                    b.BookingDate.Month == lastMonth && 
+                    b.BookingDate.Year == lastMonthYear &&
+                    (b.BookingStatus == "Confirmed" || b.BookingStatus == "Completed" || b.BookingStatus == "Checked-in"));
+                    
                 var thisMonthBookings = bookings.Count(b => 
-                    b.BookingDate.Month == currentMonth && b.BookingDate.Year == currentYear);
+                    b.BookingDate.Month == currentMonth && 
+                    b.BookingDate.Year == currentYear &&
+                    (b.BookingStatus == "Confirmed" || b.BookingStatus == "Completed" || b.BookingStatus == "Checked-in"));
+                
                 var trend = lastMonthBookings > 0 ? 
-                    ((double)(thisMonthBookings - lastMonthBookings) / lastMonthBookings * 100) : 0;
+                    ((double)(thisMonthBookings - lastMonthBookings) / lastMonthBookings * 100) : 
+                    (thisMonthBookings > 0 ? 100 : 0);
+                    
                 TrendText.Text = trend >= 0 ? $"+{trend:F1}%" : $"{trend:F1}%";
+                TrendText.Foreground = trend >= 0 ? 
+                    System.Windows.Media.Brushes.Green : 
+                    System.Windows.Media.Brushes.Red;
                 
                 // Update last updated time
                 LastUpdatedText.Text = DateTime.Now.ToString("HH:mm:ss");
+                
+                // Update recent activities with real data
+                UpdateRecentActivities(bookings);
             }
             catch (Exception ex)
             {
@@ -75,44 +101,42 @@ namespace StudentNameWPF.Views
 
         private void SetupRecentActivities()
         {
-            var activities = new ObservableCollection<ActivityItem>
+            // Initialize with empty activities - will be populated by LoadDashboardData
+            RecentActivitiesGrid.ItemsSource = new ObservableCollection<ActivityItem>();
+        }
+
+        private void UpdateRecentActivities(List<Booking> bookings)
+        {
+            var activities = new ObservableCollection<ActivityItem>();
+            
+            // Get recent bookings (last 10)
+            var recentBookings = bookings
+                .OrderByDescending(b => b.BookingDate)
+                .Take(10)
+                .ToList();
+            
+            foreach (var booking in recentBookings)
             {
-                new ActivityItem 
-                { 
-                    Time = DateTime.Now.AddMinutes(-5).ToString("HH:mm"), 
-                    Activity = "New customer registered", 
-                    User = "System", 
-                    Status = "Success" 
-                },
-                new ActivityItem 
-                { 
-                    Time = DateTime.Now.AddMinutes(-15).ToString("HH:mm"), 
-                    Activity = "Room booking created", 
-                    User = "Admin", 
-                    Status = "Success" 
-                },
-                new ActivityItem 
-                { 
-                    Time = DateTime.Now.AddMinutes(-30).ToString("HH:mm"), 
-                    Activity = "Customer profile updated", 
-                    User = "Admin", 
-                    Status = "Success" 
-                },
-                new ActivityItem 
-                { 
-                    Time = DateTime.Now.AddHours(-1).ToString("HH:mm"), 
-                    Activity = "Room status changed", 
-                    User = "Admin", 
-                    Status = "Success" 
-                },
-                new ActivityItem 
-                { 
-                    Time = DateTime.Now.AddHours(-2).ToString("HH:mm"), 
-                    Activity = "Report generated", 
-                    User = "Admin", 
-                    Status = "Success" 
-                }
-            };
+                var customerName = booking.Customer?.CustomerFullName ?? "Unknown Customer";
+                var roomNumber = booking.Room?.RoomNumber ?? "Unknown Room";
+                
+                activities.Add(new ActivityItem
+                {
+                    Time = booking.BookingDate.ToString("HH:mm"),
+                    Activity = $"Booking #{booking.BookingID} - {roomNumber}",
+                    User = customerName,
+                    Status = booking.BookingStatus
+                });
+            }
+            
+            // Add some system activities
+            activities.Add(new ActivityItem
+            {
+                Time = DateTime.Now.AddMinutes(-5).ToString("HH:mm"),
+                Activity = "Dashboard refreshed",
+                User = "System",
+                Status = "Success"
+            });
             
             RecentActivitiesGrid.ItemsSource = activities;
         }

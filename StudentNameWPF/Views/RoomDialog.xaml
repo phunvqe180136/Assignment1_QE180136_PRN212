@@ -4,7 +4,6 @@
         Title="Room Information" 
         Height="600" 
         Width="450"
-        Style="{StaticResource ModernWindowStyle}"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
     
@@ -19,48 +18,46 @@
             <TextBlock Text="Room Information" 
                        FontSize="18" 
                        FontWeight="Bold" 
-                       Foreground="{StaticResource PrimaryColor}"
+                       Foreground="#2E86AB"
                        Margin="0,0,0,20"/>
             
             <!-- Room Number -->
-            <Label Content="Room Number *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Room Number *" Margin="0,0,0,5"/>
             <TextBox x:Name="RoomNumberTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Room Description -->
-            <Label Content="Room Description *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Room Description *" Margin="0,0,0,5"/>
             <TextBox x:Name="DescriptionTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
                      Height="60"
                      TextWrapping="Wrap"
                      AcceptsReturn="True"
                      VerticalScrollBarVisibility="Auto"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Max Capacity -->
-            <Label Content="Max Capacity *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Max Capacity *" Margin="0,0,0,5"/>
             <TextBox x:Name="MaxCapacityTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Price Per Date -->
-            <Label Content="Price Per Date *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Price Per Date *" Margin="0,0,0,5"/>
             <TextBox x:Name="PriceTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Room Type -->
-            <Label Content="Room Type *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Room Type *" Margin="0,0,0,5"/>
             <ComboBox x:Name="RoomTypeComboBox" 
-                      Style="{StaticResource ModernComboBoxStyle}"
                       DisplayMemberPath="RoomTypeName"
                       Margin="0,0,0,15"/>
             
             <!-- Status -->
-            <Label Content="Status" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Status" Margin="0,0,0,5"/>
             <ComboBox x:Name="StatusComboBox" 
-                      Style="{StaticResource ModernComboBoxStyle}"
                       Margin="0,0,0,20">
                 <ComboBoxItem Content="Active" Tag="1" IsSelected="True"/>
                 <ComboBoxItem Content="Inactive" Tag="2"/>
@@ -68,7 +65,7 @@
             
             <!-- Error Message -->
             <TextBlock x:Name="ErrorMessageText" 
-                       Foreground="{StaticResource ErrorColor}" 
+                       Foreground="Red" 
                        FontSize="12"
                        TextWrapping="Wrap"
                        Margin="0,0,0,10"
@@ -79,11 +76,14 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Cancel" 
                     Click="CancelButton_Click"
-                    Style="{StaticResource SecondaryButtonStyle}"
-                    Margin="0,0,10,0"/>
+                    Margin="0,0,10,0"
+                    Padding="15,5"
+                    Background="LightGray"/>
             <Button Content="Save" 
                     Click="SaveButton_Click"
-                    Style="{StaticResource PrimaryButtonStyle}"/>
+                    Padding="15,5"
+                    Background="#2E86AB"
+                    Foreground="White"/>
         </StackPanel>
     </Grid>
 </Window>

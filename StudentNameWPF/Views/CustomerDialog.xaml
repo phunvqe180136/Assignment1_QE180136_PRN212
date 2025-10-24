@@ -4,7 +4,6 @@
         Title="Customer Information" 
         Height="500" 
         Width="400"
-        Style="{StaticResource ModernWindowStyle}"
         WindowStartupLocation="CenterOwner"
         ResizeMode="NoResize">
     
@@ -19,43 +18,41 @@
             <TextBlock Text="Customer Information" 
                        FontSize="18" 
                        FontWeight="Bold" 
-                       Foreground="{StaticResource PrimaryColor}"
+                       Foreground="#2E86AB"
                        Margin="0,0,0,20"/>
             
             <!-- Full Name -->
-            <Label Content="Full Name *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Full Name *" Margin="0,0,0,5"/>
             <TextBox x:Name="FullNameTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Email -->
-            <Label Content="Email Address *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Email Address *" Margin="0,0,0,5"/>
             <TextBox x:Name="EmailTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Telephone -->
-            <Label Content="Telephone *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Telephone *" Margin="0,0,0,5"/>
             <TextBox x:Name="TelephoneTextBox" 
-                     Style="{StaticResource ModernTextBoxStyle}"
-                     Margin="0,0,0,15"/>
+                     Margin="0,0,0,15"
+                     Padding="5"/>
             
             <!-- Birthday -->
-            <Label Content="Birthday *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Birthday *" Margin="0,0,0,5"/>
             <DatePicker x:Name="BirthdayDatePicker" 
-                        Style="{StaticResource ModernComboBoxStyle}"
                         Margin="0,0,0,15"/>
             
             <!-- Password -->
-            <Label Content="Password *" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Password *" Margin="0,0,0,5"/>
             <PasswordBox x:Name="PasswordBox" 
-                         Style="{StaticResource ModernPasswordBoxStyle}"
-                         Margin="0,0,0,15"/>
+                         Margin="0,0,0,15"
+                         Padding="5"/>
             
             <!-- Status -->
-            <Label Content="Status" Style="{StaticResource ModernLabelStyle}" Margin="0,0,0,5"/>
+            <Label Content="Status" Margin="0,0,0,5"/>
             <ComboBox x:Name="StatusComboBox" 
-                      Style="{StaticResource ModernComboBoxStyle}"
                       Margin="0,0,0,20">
                 <ComboBoxItem Content="Active" Tag="1" IsSelected="True"/>
                 <ComboBoxItem Content="Inactive" Tag="2"/>
@@ -63,7 +60,7 @@
             
             <!-- Error Message -->
             <TextBlock x:Name="ErrorMessageText" 
-                       Foreground="{StaticResource ErrorColor}" 
+                       Foreground="Red" 
                        FontSize="12"
                        TextWrapping="Wrap"
                        Margin="0,0,0,10"
@@ -74,11 +71,14 @@
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button Content="Cancel" 
                     Click="CancelButton_Click"
-                    Style="{StaticResource SecondaryButtonStyle}"
-                    Margin="0,0,10,0"/>
+                    Margin="0,0,10,0"
+                    Padding="15,5"
+                    Background="LightGray"/>
             <Button Content="Save" 
                     Click="SaveButton_Click"
-                    Style="{StaticResource PrimaryButtonStyle}"/>
+                    Padding="15,5"
+                    Background="#2E86AB"
+                    Foreground="White"/>
         </StackPanel>
     </Grid>
 </Window>

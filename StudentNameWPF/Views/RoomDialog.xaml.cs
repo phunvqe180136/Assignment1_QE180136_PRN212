@@ -18,7 +18,8 @@ namespace StudentNameWPF.Views
             _roomService = new RoomService();
             Room = new Room
             {
-                RoomStatus = 1
+                RoomStatus = 1,
+                RoomID = 0 // Will be set by repository
             };
             LoadData();
         }
